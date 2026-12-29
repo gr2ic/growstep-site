@@ -3,25 +3,177 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>GrowStep — voltamos em breve</title>
-<link rel="icon" href="/assets/growstep-simbolo.png">
-<style>
-  html,body{height:100%;margin:0}
-  body{display:flex;align-items:center;justify-content:center;background:#f6f8f4;color:#1f2a24;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:24px;box-sizing:border-box;text-align:center}
-  main{max-width:460px}
-  img{width:96px;height:96px}
-  h1{font-size:1.7rem;margin:20px 0 10px}
-  p{font-size:1.05rem;line-height:1.5;color:#55615a;margin:0 0 10px}
-  a{color:#2e7d4f;font-weight:700}
-</style>
+<title>GrowStep | Quiz e reuniões com perguntas ao vivo</title>
+<meta name="description" content="GrowStep cria ferramentas para aprender jogando: o GrowStep Quiz, para jogar sozinho ou com amigos, e o GrowStep Reuniões, para animar a equipe ao vivo.">
+<link rel="canonical" href="https://growstep.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="GrowStep">
+<meta property="og:title" content="GrowStep | Quiz e reuniões com perguntas ao vivo">
+<meta property="og:description" content="Aprender. Evoluir. Avançar. Conheça o GrowStep Quiz e o GrowStep Reuniões.">
+<meta property="og:url" content="https://growstep.com.br/">
+<link rel="icon" href="/img/simbolo.png">
+<link rel="apple-touch-icon" href="/img/simbolo.png">
+<meta name="theme-color" content="#17133F">
+<link rel="stylesheet" href="/estilo-site.css">
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
+
+<header class="topo">
+  <div class="caixa">
+    <a href="/" class="marca"><img src="/img/logo.png" alt="GrowStep" width="520" height="137"></a>
+    <nav aria-label="Principal">
+      <a href="#quiz">Quiz</a>
+      <a href="#reunioes">Reuniões</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
 <main>
-  <img src="/assets/growstep-simbolo.png" alt="GrowStep">
-  <h1>Voltamos em breve</h1>
-  <p>O GrowStep está em manutenção por um tempo. O progresso de quem já estuda com a gente continua guardado.</p>
-  <p>Dúvidas: <a href="mailto:contato@growstep.com.br">contato@growstep.com.br</a></p>
+  <section class="abertura">
+    <div class="caixa">
+      <div class="palco">
+        <div>
+          <p class="assinatura">Aprender. Evoluir. Avançar.</p>
+          <h1>Aprender fica melhor quando vira jogo</h1>
+          <p class="chamada">A GrowStep cria ferramentas de perguntas e respostas para jogar sozinho, com os amigos ou com a equipe.</p>
+        </div>
+        <div class="jogo" id="jogo">
+          <div class="jogo-topo">
+            <div>
+              <span class="jogo-rotulo">Experimente agora</span>
+              <span class="jogo-marcas" aria-hidden="true"></span>
+            </div>
+            <div class="relogio" aria-hidden="true">
+              <svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle class="arco" cx="22" cy="22" r="19"/></svg>
+              <b>20</b>
+            </div>
+          </div>
+          <p class="enunciado">Quantos corações tem um polvo?</p>
+          <div class="alternativas" role="group" aria-label="Alternativas"></div>
+          <div class="retorno" aria-live="polite"></div>
+          <noscript><p><a class="botao escuro" href="/quiz/">Jogar no GrowStep Quiz</a></p></noscript>
+        </div>
+      </div>
+      <div class="escolha">
+        <a class="cartao coral" href="#quiz">
+          <span class="desenhos" aria-hidden="true"><svg class="d d1" viewBox="0 0 130 100"><rect x="4" y="2" width="122" height="96" rx="13" fill="#14123A"/><g fill="#fff"><rect x="16" y="13" width="98" height="14" rx="5"/><rect x="16" y="33" width="98" height="14" rx="5"/><rect x="16" y="73" width="98" height="14" rx="5"/></g><rect x="16" y="53" width="98" height="14" rx="5" fill="#3EE6A0"/><path d="M95 60l4 4 8-8" fill="none" stroke="#14123A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="d d2" viewBox="0 0 100 110"><rect x="39" y="0" width="22" height="14" rx="4" fill="#14123A"/><circle cx="50" cy="60" r="44" fill="#fff" stroke="#14123A" stroke-width="9"/><path d="M50 60V28a32 32 0 0132 32z" fill="#FFD02E"/><path d="M50 60l20-20" stroke="#14123A" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="60" r="7" fill="#14123A"/></svg><svg class="d d3" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#FFD02E"/><circle cx="50" cy="50" r="35" fill="none" stroke="#14123A" stroke-width="5"/><path d="M56 22L32 55h15l-5 23 27-35H53z" fill="#14123A"/></svg></span>
+          <strong>GrowStep Quiz</strong>
+          <span>Desafio do dia, partidas por tema, sala com amigos e jogos de palavras.</span>
+          <em>Conhecer</em>
+        </a>
+        <a class="cartao verde" href="#reunioes">
+          <span class="desenhos" aria-hidden="true"><svg class="d d1" viewBox="0 0 130 100"><rect x="4" y="4" width="122" height="76" rx="11" fill="#14123A"/><rect x="28" y="42" width="20" height="26" rx="4" fill="#FF6A52"/><rect x="55" y="18" width="20" height="50" rx="4" fill="#FFD02E"/><rect x="82" y="32" width="20" height="36" rx="4" fill="#fff"/><path d="M59 79h12v13h16v7H43v-7h16z" fill="#14123A"/></svg><svg class="d d2" viewBox="0 0 70 60"><g fill="#fff"><circle cx="13" cy="21" r="9"/><path d="M0 50c0-11 5-18 13-18s13 7 13 18z"/></g><g fill="#FF6A52"><circle cx="57" cy="21" r="9"/><path d="M44 50c0-11 5-18 13-18s13 7 13 18z"/></g><g fill="#4B2BE0" stroke="#3EE6A0" stroke-width="3"><circle cx="35" cy="18" r="13"/><path d="M15 60c0-17 8-27 20-27s20 10 20 27z"/></g></svg><svg class="d d3" viewBox="0 0 100 100"><path d="M50 2l6.5 13.5 14.8 2-10.8 10.3 2.7 14.7L50 35.400 36.800 42.500l2.700-14.700L28.700 17.500l14.8-2z" fill="#14123A"/><rect x="3" y="63" width="30" height="37" rx="4" fill="#fff"/><rect x="35" y="49" width="30" height="51" rx="4" fill="#FFD02E"/><rect x="67" y="73" width="30" height="27" rx="4" fill="#FF6A52"/></svg></span>
+          <strong>GrowStep Reuniões</strong>
+          <span>Crie suas perguntas e jogue ao vivo com a equipe, até 200 pessoas.</span>
+          <em>Conhecer</em>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz" class="ferramenta claro">
+    <div class="caixa duas">
+      <div class="texto surge">
+        <span class="rotulo coral">GrowStep Quiz</span>
+        <h2>Jogue quando quiser, com quem quiser</h2>
+        <p>Perguntas de conhecimentos gerais e curiosidades, direto no navegador do celular ou do computador.</p>
+        <ul>
+          <li><b>Desafio do dia:</b> dez perguntas, as mesmas para todo mundo.</li>
+          <li><b>Sala ao vivo:</b> cada um no seu aparelho, ao mesmo tempo.</li>
+          <li><b>Jogo em grupo:</b> de 2 a 8 pessoas no mesmo aparelho.</li>
+          <li><b>Jogos de palavras:</b> palavras cruzadas e caça-palavras.</li>
+        </ul>
+        <a class="botao coral" href="/quiz/">Jogar agora</a>
+        <p class="nota">Em fase de testes. Com a conta grátis, tudo fica liberado; sem conta, são 3 partidas por dia.</p>
+      </div>
+      <div class="telas">
+        <div class="fone" data-cortes="0,21.6,69.6,84.4,100" style="background:#17133F"><img src="/img/quiz-inicio.jpg" alt="Tela inicial do GrowStep Quiz com o desafio do dia" width="520" height="1040"></div>
+        <div class="fone" data-cortes="0,31.2,40.3,48.9,57.5,66,100" style="background:#DC2450"><img src="/img/quiz-pergunta.jpg" alt="Tela de pergunta do GrowStep Quiz com quatro alternativas" width="520" height="1040"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reunioes" class="ferramenta escuro">
+    <div class="caixa">
+      <div class="cabeca surge">
+        <span class="rotulo verde">GrowStep Reuniões</span>
+        <h2>Sua reunião com a equipe participando</h2>
+        <p>A equipe responde pelo celular, sem conta e sem instalar nada, e você controla o ritmo.</p>
+      </div>
+      <figure class="telao">
+        <div class="telao-tela" id="telao" aria-hidden="true">
+          <div class="cena cena-sala">
+            <p>Entre com o código</p>
+            <strong>4821</strong>
+            <ul><li style="--i:0">Ana</li><li style="--i:1">Bruno</li><li style="--i:2">Carla</li><li style="--i:3">Diego</li><li style="--i:4">Elisa</li><li style="--i:5">Fábio</li><li style="--i:6">Gabi</li><li style="--i:7">Hugo</li><li style="--i:8">Iara</li><li style="--i:9">João</li><li style="--i:10">Lia</li><li style="--i:11">Marcos</li></ul>
+            <p><b class="conta">0</b> participantes</p>
+          </div>
+          <div class="cena cena-pergunta">
+            <p>Pergunta 1 de 5</p>
+            <strong>Qual canal mais cresceu no trimestre?</strong>
+            <ul><li style="--n:2"><span>A</span><em>Loja</em><i></i><b data-v="2">0</b></li><li style="--n:3"><span>B</span><em>Site</em><i></i><b data-v="3">0</b></li><li style="--n:6"><span>C</span><em>WhatsApp</em><i></i><b data-v="6">0</b></li><li style="--n:1"><span>D</span><em>Telefone</em><i></i><b data-v="1">0</b></li></ul>
+          </div>
+          <div class="cena cena-podio">
+            <p>Pódio</p>
+            <ol>
+              <li class="p2"><span>Bruno</span><em>2.210</em><i>2</i></li>
+              <li class="p1"><span>Carla</span><em>2.480</em><i>1</i></li>
+              <li class="p3"><span>Ana</span><em>1.950</em><i>3</i></li>
+            </ol>
+          </div>
+        </div>
+        <figcaption>Exemplo de uma reunião, com nomes e respostas fictícios. <button type="button" id="pausa">Pausar</button></figcaption>
+      </figure>
+
+      <ol class="passos">
+        <li><i>1</i><h3>Escreva as perguntas</h3><p>Monte a sua lista com o assunto da reunião.</p></li>
+        <li><i>2</i><h3>Mande o convite</h3><p>Marque a reunião e envie o convite para a equipe.</p></li>
+        <li><i>3</i><h3>Conduza ao vivo</h3><p>Projete no telão, avance no seu tempo e veja o resultado.</p></li>
+      </ol>
+      <ul class="selos surge">
+        <li>Até 200 pessoas</li>
+        <li>Telão para projetar</li>
+        <li>Pódio e painel de resultados</li>
+        <li>Planilha e PDF</li>
+      </ul>
+      <p class="centro"><a class="botao verde" href="/quiz/">Abrir o GrowStep Reuniões</a></p>
+    </div>
+  </section>
+
+  <section id="contato" class="contato claro">
+    <div class="caixa surge">
+      <h2>Vamos conversar?</h2>
+      <p>Dúvidas, sugestões ou uma reunião para preparar com a sua equipe.</p>
+      <a class="botao escuro" href="mailto:contato@growstep.com.br">contato@growstep.com.br</a>
+    </div>
+  </section>
 </main>
+
+<footer class="rodape">
+  <div class="caixa">
+    <div>
+      <strong>GrowStep</strong>
+      <p>Aprender. Evoluir. Avançar.</p>
+    </div>
+    <nav aria-label="GrowStep Quiz e Reuniões">
+      <span>Quiz e Reuniões</span>
+      <a href="/quiz/">Abrir</a>
+      <a href="/quiz/privacidade/">Privacidade</a>
+      <a href="/quiz/termos/">Termos de uso</a>
+    </nav>
+    <nav aria-label="App de estudos">
+      <span>App de estudos</span>
+      <a href="/privacidade/">Privacidade</a>
+      <a href="/termos/">Termos de uso</a>
+      <a href="/excluir-conta/">Excluir conta</a>
+    </nav>
+  </div>
+  <p class="direitos">&copy; <span id="ano">2026</span> GrowStep. Todos os direitos reservados.</p>
+</footer>
+
+<script src="/movimento.js"></script>
 </body>
 </html>
