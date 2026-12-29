@@ -75,7 +75,7 @@
 // Entra no index.html publicado. Pergunta qual é a versão atual, sem usar cache, abre a pasta dela e continua
 // perguntando: o jogo instalado se atualiza sozinho. Só recarrega na tela inicial, nunca no meio de uma partida.
 (async () => {
-  const BUILT = 'v-b47e20178d', EVERY = 60000;
+  const BUILT = 'v-b484c8b037', EVERY = 60000;
   const ask = async () => {
     const answer = await fetch(`release.json?${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout(4000) });
     if (!answer.ok) throw answer.status;
