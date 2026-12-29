@@ -1,0 +1,36 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:#14123A;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 20px 96px}
+#login{max-width:420px;padding-top:12vh}
+header{background:#17153F;color:#fff;display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px max(20px,calc((100vw - 720px)/2))}
+h1{font-size:28px;line-height:1.15;margin:0}
+header h1{font-size:20px}
+h2{font-size:24px;line-height:1.2;margin:0 0 4px}
+p{margin:4px 0 16px}
+section{margin-top:44px}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input{width:100%;min-height:48px;padding:8px 14px;border:2px solid #9A97C4;border-radius:12px;background:#fff;color:inherit;font:inherit}
+button{min-height:48px;padding:8px 20px;border:2px solid #C9C7E2;border-radius:24px;background:#fff;color:#14123A;font:inherit;font-weight:700;cursor:pointer}
+button.main{background:#FFD02E;border-color:#FFD02E}
+button.danger{color:#B01437}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #4B43C6;outline-offset:2px}
+form>.main{margin-top:20px;width:100%}
+.row{display:flex;gap:10px}
+.row input{flex:1;min-width:0}
+.row button{flex:none}
+dl{display:flex;flex-wrap:wrap;gap:16px 40px;margin:8px 0 0}
+dt{font-size:15px}
+dd{margin:0;font-size:34px;font-weight:800;line-height:1.1}
+dl div{display:flex;flex-direction:column-reverse}
+.list{list-style:none;margin:16px 0;padding:0}
+.list li{padding:14px 0;border-top:1px solid #DDDBEE}
+.list strong,.list span{display:block;overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.actions button{min-height:44px;padding:6px 16px;font-size:15px}
+.ended strong{color:#6A678C}
+#new-link{background:#E4FBF0;border-radius:16px;padding:16px;margin:16px 0}
+#new-link p{margin:4px 0}
+#message{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);margin:0;padding:12px 20px;border-radius:24px;background:#17153F;color:#fff;font-weight:600}
+@media (max-width:480px){.row{flex-direction:column}}

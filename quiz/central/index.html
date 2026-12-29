@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://qbmiwoxkstaptsblofoy.supabase.co; form-action 'none'; base-uri 'none'">
+<title>Central | GrowStep Quiz</title>
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="central.css">
+</head>
+<body>
+<main id="login" hidden>
+  <h1>Central do GrowStep Quiz</h1>
+  <p>Acesso só do administrador.</p>
+  <form id="login-form">
+    <label for="email">E-mail</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="password">Senha</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button class="main">Entrar</button>
+  </form>
+  <p>Esqueceu a senha? Troque no jogo, em Minha conta.</p>
+</main>
+
+<div id="panel" hidden>
+  <header>
+    <h1>Central do GrowStep Quiz</h1>
+    <button id="logout">Sair</button>
+  </header>
+  <main>
+    <dl id="summary"></dl>
+
+    <section aria-labelledby="t-meetings">
+      <h2 id="t-meetings">Reuniões</h2>
+      <dl id="meetings"></dl>
+      <h3>Próximos 30 dias</h3>
+      <ul id="next-meetings" class="list"></ul>
+    </section>
+
+    <section aria-labelledby="t-reviewers">
+      <h2 id="t-reviewers">Avaliadores</h2>
+      <p>Cada link libera o jogo completo em um aparelho só: o primeiro que abrir.</p>
+      <form id="add-form">
+        <label for="reviewer-name">Nome da pessoa</label>
+        <div class="row">
+          <input id="reviewer-name" maxlength="40" autocomplete="off" required>
+          <button class="main">Criar link</button>
+        </div>
+      </form>
+      <div id="new-link" hidden>
+        <strong id="new-link-title"></strong>
+        <p>Copie agora. Por segurança, o link não aparece de novo.</p>
+        <label for="link">Link</label>
+        <div class="row">
+          <input id="link" readonly>
+          <button id="copy" class="main">Copiar link</button>
+        </div>
+      </div>
+      <ul id="reviewers" class="list"></ul>
+    </section>
+
+    <section aria-labelledby="t-reports">
+      <h2 id="t-reports">Perguntas com erro</h2>
+      <ul id="reports" class="list"></ul>
+    </section>
+
+    <section aria-labelledby="t-players">
+      <h2 id="t-players">Jogadores</h2>
+      <form id="search-form">
+        <label for="search">Nome ou e-mail</label>
+        <div class="row">
+          <input id="search" type="search" autocomplete="off">
+          <button>Buscar</button>
+        </div>
+      </form>
+      <ul id="players" class="list"></ul>
+      <button id="more" hidden>Mostrar mais</button>
+    </section>
+
+    <section aria-labelledby="t-plans">
+      <h2 id="t-plans">Assinatura</h2>
+      <p>Indisponível por enquanto. Quem tem cadastro joga com tudo liberado.</p>
+    </section>
+  </main>
+</div>
+<p id="message" role="status" hidden></p>
+<script type="module" src="central.js"></script>
+</body>
+</html>
