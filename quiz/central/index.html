@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://qbmiwoxkstaptsblofoy.supabase.co; form-action 'none'; base-uri 'none'">
 <title>Central | GrowStep Quiz</title>
 <link rel="icon" href="../favicon.png">
-<link rel="stylesheet" href="central.css">
+<link rel="stylesheet" href="central.css?v=2">
 </head>
 <body>
 <main id="login" hidden>
@@ -52,10 +52,13 @@
       <div id="new-link" hidden>
         <strong id="new-link-title"></strong>
         <p>Copie agora. Por segurança, o link não aparece de novo.</p>
-        <label for="link">Link</label>
+        <label for="invite">Mensagem para enviar (pode mudar o texto)</label>
+        <textarea id="invite" rows="9"></textarea>
+        <button id="copy-invite" class="main">Copiar mensagem</button>
+        <label for="link">Só o link</label>
         <div class="row">
           <input id="link" readonly>
-          <button id="copy" class="main">Copiar link</button>
+          <button id="copy">Copiar link</button>
         </div>
       </div>
       <ul id="reviewers" class="list"></ul>
@@ -86,6 +89,6 @@
   </main>
 </div>
 <p id="message" role="status" hidden></p>
-<script type="module" src="central.js"></script>
+<script type="module" src="central.js?v=2"></script>
 </body>
 </html>

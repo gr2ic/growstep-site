@@ -40,7 +40,7 @@ function leave() {
   session = null;
   sessionStorage.removeItem(KEEP);
   $('new-link').hidden = true;
-  $('link').value = '';
+  $('link').value = $('invite').value = '';
   for (const id of ['reviewers', 'players', 'reports', 'summary', 'meetings', 'next-meetings']) $(id).replaceChildren();
   $('panel').hidden = true;
   $('login').hidden = false;
@@ -130,6 +130,12 @@ async function showMeetings() {
 function showLink(name, code) {
   $('new-link-title').textContent = `Link de ${name}`;
   $('link').value = new URL(`../avaliador/#${code}`, location.href).href;
+  $('invite').value = `Oi, ${name}! Quero te convidar para avaliar o GrowStep Quiz antes do lançamento.
+
+Este link é só seu e vale em um aparelho, então abra no celular que você vai usar:
+${$('link').value}
+
+Jogue à vontade. Se achar alguma pergunta errada, use o botão de reportar erro. Depois me conte o que gostou e o que mudaria. Obrigado!`;
   $('new-link').hidden = false;
   $('new-link').scrollIntoView({ block: 'center' });
 }
@@ -214,10 +220,14 @@ onSubmit('add-form', async () => {
 });
 onSubmit('search-form', () => showPlayers());
 $('more').onclick = () => run($('more'), () => showPlayers(true));
-$('copy').onclick = () => run($('copy'), async () => {
-  $('link').select();
-  try { await navigator.clipboard.writeText($('link').value); say('Link copiado.'); } catch { say('O link está selecionado. Copie com Ctrl + C.'); }
-});
+const copyFrom = (id, button, done) => { $(button).onclick = () => run($(button), async () => {
+  $(id).select();
+  // O jeito antigo cobre navegadores que negam a área de transferência.
+  const copied = await navigator.clipboard.writeText($(id).value).then(() => true, () => document.execCommand('copy'));
+  say(copied ? done : 'O texto está selecionado. Copie com Ctrl + C.');
+}); };
+copyFrom('link', 'copy', 'Link copiado.');
+copyFrom('invite', 'copy-invite', 'Mensagem copiada.');
 $('logout').onclick = () => run($('logout'), async () => {
   const token = session.token;
   leave();
