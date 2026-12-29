@@ -291,3 +291,13 @@ h1, h2, .enunciado { text-wrap: balance; }
 .som-botao { justify-content: center; width: 48px; height: 48px; padding: 0; }
 .som-botao svg { width: 24px; height: 24px; }
 @media (max-width: 640px) { .som-botao { width: 42px; height: 42px; padding: 0; } }
+
+/* aviso de fase de testes: acompanha o topo; o botão de som fica sempre abaixo dele */
+.topo .aviso { margin: 0; padding: 9px 16px; background: var(--amarelo); color: var(--noite); font-size: 15px; line-height: 1.35; text-align: center; }
+.som-botao { top: calc(var(--topo, 112px) + 12px); }
+.som-painel { top: calc(var(--topo, 112px) + 68px); max-height: calc(100vh - var(--topo, 112px) - 84px); }
+html { scroll-padding-top: var(--topo, 112px); }
+@media (max-width: 640px) { .topo .aviso { font-size: 14px; } .som-botao { top: calc(var(--topo, 122px) + 8px); } .som-painel { top: calc(var(--topo, 122px) + 56px); } }
+
+/* telas de 320 px: o menu do topo cabia apertado e criava rolagem lateral */
+@media (max-width: 360px) { .topo nav { gap: 10px; } .topo nav a { font-size: 14px; } .marca img { width: 104px; } }

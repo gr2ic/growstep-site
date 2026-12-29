@@ -3,11 +3,17 @@ document.getElementById("ano").textContent = new Date().getFullYear();
 (function () {
   var parado = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Altura do topo (o aviso quebra em mais linhas no celular), para o botão de som não cobrir nada.
+  var topo = document.querySelector(".topo");
+  function medirTopo() { document.documentElement.style.setProperty("--topo", topo.offsetHeight + "px"); }
+  medirTopo(); addEventListener("resize", medirTopo); addEventListener("load", medirTopo);
+
   // Chama entrar() quando o bloco está (quase) inteiro na tela e sair() quando some.
-  function observar(el, entrar, sair) {
+  // "parte" baixa essa exigência.
+  function observar(el, entrar, sair, parte) {
     if (!window.IntersectionObserver) { entrar(); return; }
     var dentro = false;
-    var pede = Math.min(0.85, (innerHeight * 0.8) / Math.max(1, el.offsetHeight));
+    var pede = Math.min(parte || 0.85, (innerHeight * 0.8) / Math.max(1, el.offsetHeight));
     new IntersectionObserver(function (l) {
       var r = l[l.length - 1].intersectionRatio;
       if (!dentro && r >= pede) { dentro = true; entrar(); }
@@ -127,7 +133,7 @@ document.getElementById("ano").textContent = new Date().getFullYear();
     desenhaMarcas();
   }
   mostrar();
-  observar(jogo, function () { naTela = true; if (aberta) { resta = TEMPO; pintaRelogio(); } correr(); }, function () { naTela = false; parar(); });
+  observar(jogo, function () { naTela = true; if (aberta) { resta = TEMPO; pintaRelogio(); } correr(); }, function () { naTela = false; parar(); }, 0.5);
   document.addEventListener("visibilitychange", function () { if (document.hidden) parar(); else correr(); });
 
   // ---------- Reunião simulada ----------
