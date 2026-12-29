@@ -31,7 +31,8 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="GrowStep Quiz">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
@@ -43,7 +44,19 @@
     #loading{position:fixed;inset:0;display:grid;place-items:center}
     #loading img{width:112px;animation:pulse 1.2s ease-in-out infinite alternate}
     @keyframes pulse{to{transform:scale(1.08)}}
-    @media (prefers-reduced-motion:reduce){#loading img{animation:none}}
+    #install{position:fixed;inset:0;z-index:10;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,8,35,.6);font-family:system-ui,-apple-system,Roboto,sans-serif}
+    #install section{box-sizing:border-box;width:100%;max-width:520px;padding:24px 20px calc(16px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:#fff;color:#14123A;animation:rise .3s ease-out}
+    #install header{display:flex;gap:16px;align-items:center}
+    #install img{width:64px;height:64px;flex:none}
+    #install h2{margin:0;font-size:22px;line-height:1.15}
+    #install p{margin:6px 0 0;font-size:16px;line-height:1.35}
+    #install ol{margin:20px 0 4px;padding-left:26px;font-size:18px;line-height:1.9}
+    #install svg{width:24px;height:24px;vertical-align:-5px;fill:none;stroke:#0A6CFF;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    #install button{display:block;width:100%;min-height:52px;margin-top:14px;border:0;border-radius:30px;font-family:inherit;font-size:18px;font-weight:700;color:#14123A;background:none}
+    #install .go{margin-top:20px;background:#FFD02E}
+    #install button:focus-visible{outline:3px solid #3B3594;outline-offset:2px}
+    @keyframes rise{from{transform:translateY(100%)}}
+    @media (prefers-reduced-motion:reduce){#loading img,#install section{animation:none}}
   </style>
 </head>
 <body>
@@ -57,6 +70,51 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <script src="flutter_bootstrap.js" async></script>
+  <script src="install.js"></script>
+  <script>
+// Entra no index.html publicado. Pergunta qual é a versão atual, sem usar cache, abre a pasta dela e continua
+// perguntando: o jogo instalado se atualiza sozinho. Só recarrega na tela inicial, nunca no meio de uma partida.
+(async () => {
+  const BUILT = 'v-5716045e86', EVERY = 60000;
+  const ask = async () => {
+    const answer = await fetch(`release.json?${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout(4000) });
+    if (!answer.ok) throw answer.status;
+    return (await answer.json()).release;
+  };
+  const start = (release) => new Promise((done, failed) => {
+    window.quizRelease = release;
+    const script = document.createElement('script');
+    script.src = `${release}/flutter_bootstrap.js`;
+    script.onload = done;
+    script.onerror = () => { script.remove(); failed(); };
+    document.body.append(script);
+  });
+  const load = (release) => start(release).catch(() => start(BUILT));
+  await load(await ask().catch(() => BUILT)).catch(() => setTimeout(() => location.reload(), 5000));
+
+  let asking = false;
+  async function check() {
+    if (asking || window.quizBusy || document.hidden) return;
+    asking = true;
+    try {
+      const latest = await ask();
+      const last = Number(sessionStorage.getItem('quiz.updated')) || 0;
+      // Uma troca por minuto no máximo: publicação pela metade não pode deixar o jogo recarregando sem parar.
+      if (latest !== window.quizRelease && !window.quizBusy && Date.now() - last > EVERY) {
+        sessionStorage.setItem('quiz.updated', String(Date.now()));
+        // Sem o desafio do link, que já foi aberto.
+        history.replaceState(null, '', document.baseURI);
+        location.reload();
+      }
+    } catch (_) {
+      // Sem internet: tenta na próxima vez.
+    }
+    asking = false;
+  }
+  for (const type of ['focus', 'pageshow', 'online', 'quiz-home']) addEventListener(type, check);
+  document.addEventListener('visibilitychange', check);
+  setInterval(check, EVERY);
+})();
+</script>
 </body>
 </html>
