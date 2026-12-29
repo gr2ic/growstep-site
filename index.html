@@ -31,6 +31,19 @@
   </div>
 </header>
 
+<button type="button" id="som-botao" class="som-botao" title="Música e sons" aria-controls="som-painel" aria-expanded="false">
+  <svg class="i-ligado" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M14 3.2v2.1a7 7 0 010 13.4v2.1a9 9 0 000-17.6zM14 7.8v8.4a4.5 4.5 0 000-8.4z"/></svg>
+  <svg class="i-desligado" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path class="risco" d="M15 9l6 6M21 9l-6 6"/></svg>
+</button>
+<div class="som-painel" id="som-painel" role="dialog" aria-label="Música e sons" hidden>
+  <h2>Música e sons</h2>
+  <label for="som-musica"><span>Música</span><output id="som-musica-valor"></output></label>
+  <input type="range" id="som-musica" min="0" max="100">
+  <label for="som-sons"><span>Sons do jogo</span><output id="som-sons-valor"></output></label>
+  <input type="range" id="som-sons" min="0" max="100">
+  <label class="chave" for="som-mudo"><span>Silenciar tudo</span><input type="checkbox" role="switch" id="som-mudo"></label>
+</div>
+
 <main>
   <section class="abertura">
     <div class="caixa">
@@ -174,6 +187,7 @@
   <p class="direitos">&copy; <span id="ano">2026</span> GrowStep. Todos os direitos reservados.</p>
 </footer>
 
+<script src="/som.js"></script>
 <script src="/movimento.js"></script>
 </body>
 </html>

@@ -54,7 +54,8 @@ document.getElementById("ano").textContent = new Date().getFullYear();
       retorno = jogo.querySelector(".retorno"), marcas = jogo.querySelector(".jogo-marcas"),
       relogio = jogo.querySelector(".relogio"), arco = relogio.querySelector(".arco"), numero = relogio.querySelector("b");
   var TEMPO = 20, atual = 0, acertos = 0, resta = TEMPO, tique = null, aberta = true, mexeu = false, naTela = false, certo;
-  var voltas = [];
+  var voltas = [], seguidas = 0, ultimoTique = 0, semToque = false;
+  var som = function (nome) { if (window.Som) window.Som.tocar(nome); };
   if (parado) relogio.style.display = "none";
 
   function pintaRelogio() {
@@ -66,10 +67,13 @@ document.getElementById("ano").textContent = new Date().getFullYear();
     if (parado || tique || !aberta || !naTela || document.hidden) return;
     tique = setInterval(function () {
       resta = Math.max(0, resta - 0.1); pintaRelogio();
+      // tique nos últimos 5 segundos, como no jogo (quem não joga ouve só na primeira contagem)
+      var seg = Math.ceil(resta);
+      if ((mexeu || !semToque) && seg <= 5 && seg > 0 && seg !== ultimoTique) { ultimoTique = seg; som("tick"); }
       if (resta > 0) return;
       parar();
       // quem ainda nem tocou no jogo só vê o relógio recomeçar
-      if (mexeu) responder(null); else { resta = TEMPO; correr(); }
+      if (mexeu) responder(null); else { semToque = true; resta = TEMPO; correr(); }
     }, 100);
   }
   function mistura(a) {
@@ -83,7 +87,7 @@ document.getElementById("ano").textContent = new Date().getFullYear();
   }
   function mostrar() {
     var q = perguntas[atual];
-    aberta = true; resta = TEMPO; certo = q[1][0];
+    aberta = true; resta = TEMPO; certo = q[1][0]; ultimoTique = 0;
     enunciado.textContent = q[0];
     retorno.innerHTML = ""; caixa.innerHTML = "";
     mistura(q[1].slice()).forEach(function (texto, i) {
@@ -102,6 +106,9 @@ document.getElementById("ano").textContent = new Date().getFullYear();
     aberta = false; parar();
     var acertou = !!botao && botao.lastChild.textContent === certo;
     if (acertou) acertos++;
+    seguidas = acertou ? seguidas + 1 : 0;
+    som(!acertou ? "miss" : seguidas === 3 || seguidas === 5 ? "combo" : "hit");
+    if (atual === perguntas.length - 1) setTimeout(function () { som("level"); }, 700);
     voltas[atual] = acertou ? "bom" : "ruim";
     caixa.querySelectorAll("button").forEach(function (b) {
       b.disabled = true;
@@ -114,7 +121,7 @@ document.getElementById("ano").textContent = new Date().getFullYear();
       (ultima ? "<p>Você acertou " + acertos + " de " + perguntas.length + ".</p><a class='botao escuro' href='/quiz/'>Jogar mais no Quiz</a> <button type='button' class='seguir leve'>Recomeçar</button>"
               : "<button type='button' class='seguir'>Próxima pergunta</button>");
     retorno.querySelector(".seguir").addEventListener("click", function () {
-      if (ultima) { atual = 0; acertos = 0; voltas = []; } else atual++;
+      if (ultima) { atual = 0; acertos = 0; seguidas = 0; voltas = []; } else atual++;
       mostrar();
     });
     desenhaMarcas();
