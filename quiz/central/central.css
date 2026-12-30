@@ -36,3 +36,47 @@ dl div{display:flex;flex-direction:column-reverse}
 @media (max-width:480px){.row{flex-direction:column}}
 textarea{resize:vertical;line-height:1.45}
 #copy-invite{width:100%;margin:10px 0 8px}
+
+/* Painel de uso */
+#panel>main{max-width:1080px}
+#panel>main>section:not(.first){max-width:760px}
+header{padding-inline:max(20px,calc((100vw - 1040px)/2))}
+.first{margin-top:4px}
+h3{font-size:18px;line-height:1.3;margin:0 0 10px}
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.periods{display:flex;gap:6px}
+.periods button{min-height:44px;padding:6px 16px;font-size:15px}
+.periods [aria-pressed=true]{background:#17153F;border-color:#17153F;color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px 28px;margin:20px 0 28px}
+.tiles div{flex-direction:column}
+.tiles dd{font-size:28px}
+.tiles .more{font-size:14px;font-weight:400;line-height:1.35;color:#55527D;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{border:1px solid #DDDBEE;border-radius:16px;padding:18px}
+.wide{grid-column:1/-1}
+.days svg{display:block;width:100%;height:auto;overflow:visible}
+.days .bar{fill:#4B43C6}
+.days .bar.on{fill:#17153F}
+.days .hit{fill:transparent}
+.days .axis{stroke:#C9C7E2}
+.days text{font-size:12px;fill:#55527D}
+.days .peak{font-size:14px;font-weight:700;fill:#14123A}
+.tip{margin:8px 0;min-height:1.5em;font-size:15px}
+summary{cursor:pointer;padding:10px 0;font-weight:600}
+.scroll{max-height:320px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 12px 6px 0;border-bottom:1px solid #DDDBEE}
+.bars{list-style:none;margin:0;padding:0}
+.bars li+li{margin-top:14px}
+.bars .line{display:flex;gap:12px;justify-content:space-between}
+.bars strong{min-width:0;overflow-wrap:anywhere}
+.bars .line span{flex:none}
+.bars small{font-size:14px;color:#55527D}
+.track{height:8px;margin-top:4px;border-radius:4px;background:#ECEBF7}
+.track div{height:100%;border-radius:4px;background:#4B43C6}
+@media (max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.days text{font-size:22px}.days .peak{font-size:24px}}
+@media (min-width:721px){.tall{grid-row:span 3}}
+.usage{margin-top:14px;padding:16px;border:1px solid #DDDBEE;border-radius:16px}
+.usage .grid{margin-top:16px}
+.usage h4{margin:0 0 10px;font-size:16px}
+.usage .bars li{padding:0;border:0}

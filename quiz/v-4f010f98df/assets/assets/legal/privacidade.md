@@ -1,11 +1,11 @@
 # Política de Privacidade
-Versão 2, de 29 de dezembro de 2026
+Versão 3, de 30 de dezembro de 2026
 
 ## Em poucas palavras
 - Você pode jogar como convidado, sem informar nada. O progresso fica só no seu aparelho.
 - Se criar uma conta, guardamos nome ou apelido, e-mail e progresso do jogo.
 - Na sala ao vivo, os outros veem o nome que você escolher e a sua pontuação. Isso é apagado depois do jogo. Nas reuniões, quem organiza guarda seu nome e seu resultado por 7 dias, ou por até 90 dias se tiver um plano de reuniões.
-- Não há anúncios, rastreadores nem ferramentas de análise de uso.
+- Não há anúncios nem rastreadores de outras empresas. Nós mesmos somamos o tempo de uso e os jogos mais jogados, para melhorar o jogo.
 - Você pode sair ou apagar a conta quando quiser, em Minha conta.
 
 ## 1. Quem somos
@@ -21,6 +21,7 @@ No seu aparelho:
 - Um código sorteado para este aparelho, usado só para conferir o convite de avaliação.
 - A sua entrada na conta, para não pedir a senha toda vez.
 - A data em que você fechou o convite para instalar o jogo.
+- As somas de uso que ainda não foram enviadas.
 - O último nome usado e o código da sala ao vivo, para você voltar se a internet cair.
 - Os nomes do último jogo em grupo. Eles não são enviados para nós.
 Isso serve apenas para o jogo funcionar. Quem joga como convidado e limpa os dados do navegador ou desinstala o jogo perde o progresso, e não temos como recuperar.
@@ -30,8 +31,13 @@ Se você criar uma conta:
 - Progresso do jogo, para você continuar em outro aparelho.
 - Datas de cadastro e de último acesso, e a versão dos termos que você aceitou.
 Usamos esses dados para cumprir o que combinamos com você ao abrir a conta (art. 7º, V, da LGPD).
+Sobre o uso do jogo:
+- Somamos por dia o tempo com o jogo aberto, quantas partidas começaram em cada tipo de jogo e quantas respostas e acertos houve em cada tema. Não guardamos o horário nem o que você respondeu.
+- Com conta ou convite de avaliação, essas somas ficam ligadas a você e só o administrador do jogo as vê. Sem conta nem convite, entram em um total geral, sem nada que identifique você.
+- Serve para saber o que melhorar (legítimo interesse, art. 7º, IX, da LGPD). É apagado depois de 6 meses, ou junto com a sua conta. Para se opor, escreva para nós.
 Se você for avaliador convidado:
 - O nome que colocamos no convite, um código embaralhado do aparelho que abriu o link e o último acesso. Servem para o convite valer em um aparelho só (art. 7º, IX, da LGPD).
+- Se você também criar uma conta, ela fica ligada ao convite, para continuar tudo liberado.
 Se você avisar um erro em uma pergunta:
 - A pergunta, o motivo, a resposta que você deu e a data. O aviso não leva seu nome, e-mail nem outra identificação.
 Se você entrar em uma sala ao vivo, com ou sem conta:

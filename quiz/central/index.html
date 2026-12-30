@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://qbmiwoxkstaptsblofoy.supabase.co; form-action 'none'; base-uri 'none'">
 <title>Central | GrowStep Quiz</title>
 <link rel="icon" href="../favicon.png">
-<link rel="stylesheet" href="central.css?v=2">
+<link rel="stylesheet" href="central.css?v=4">
 </head>
 <body>
 <main id="login" hidden>
@@ -30,7 +30,33 @@
     <button id="logout">Sair</button>
   </header>
   <main>
-    <dl id="summary"></dl>
+    <section class="first" aria-labelledby="t-use">
+      <div class="head">
+        <h2 id="t-use">Uso do jogo</h2>
+        <div class="periods" role="group" aria-label="Período">
+          <button type="button" data-days="7">7 dias</button>
+          <button type="button" data-days="30">30 dias</button>
+          <button type="button" data-days="90">90 dias</button>
+        </div>
+      </div>
+      <p id="use-note"></p>
+      <dl id="use" class="tiles"></dl>
+      <div class="grid">
+        <div class="card wide">
+          <h3 id="chart-title">Tempo de uso por dia</h3>
+          <div id="days" class="days"></div>
+        </div>
+        <div class="card"><h3>Áreas mais jogadas</h3><ol id="areas" class="bars"></ol></div>
+        <div class="card tall"><h3>Temas mais respondidos</h3><ol id="themes" class="bars"></ol></div>
+        <div class="card"><h3>Quem mais joga</h3><ol id="top" class="bars"></ol></div>
+        <div class="card"><h3>Convites de avaliação</h3><ol id="funnel" class="bars"></ol></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-accounts">
+      <h2 id="t-accounts">Cadastros</h2>
+      <dl id="summary"></dl>
+    </section>
 
     <section aria-labelledby="t-meetings">
       <h2 id="t-meetings">Reuniões</h2>
@@ -41,24 +67,31 @@
 
     <section aria-labelledby="t-reviewers">
       <h2 id="t-reviewers">Avaliadores</h2>
-      <p>Cada link libera o jogo completo em um aparelho só: o primeiro que abrir.</p>
+      <p>O link libera o jogo completo no primeiro aparelho que abrir. O código é digitado no cadastro e vale para uma conta. Os dois marcam a pessoa como avaliadora.</p>
       <form id="add-form">
         <label for="reviewer-name">Nome da pessoa</label>
         <div class="row">
           <input id="reviewer-name" maxlength="40" autocomplete="off" required>
-          <button class="main">Criar link</button>
+          <button class="main">Criar convite</button>
         </div>
       </form>
       <div id="new-link" hidden>
         <strong id="new-link-title"></strong>
-        <p>Copie agora. Por segurança, o link não aparece de novo.</p>
+        <p>Copie agora. Por segurança, o convite não aparece de novo.</p>
         <label for="invite">Mensagem para enviar (pode mudar o texto)</label>
         <textarea id="invite" rows="9"></textarea>
         <button id="copy-invite" class="main">Copiar mensagem</button>
+        <label for="typed">Só o código, para digitar no cadastro</label>
+        <div class="row">
+          <input id="typed" readonly>
+          <button id="copy-typed">Copiar código</button>
+        </div>
+        <div id="link-box">
         <label for="link">Só o link</label>
         <div class="row">
           <input id="link" readonly>
           <button id="copy">Copiar link</button>
+        </div>
         </div>
       </div>
       <ul id="reviewers" class="list"></ul>
@@ -89,6 +122,6 @@
   </main>
 </div>
 <p id="message" role="status" hidden></p>
-<script type="module" src="central.js?v=2"></script>
+<script type="module" src="central.js?v=4"></script>
 </body>
 </html>
